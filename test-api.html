@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test API MyHordes</title>
+<style>
+  body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+  button { font-size: 1.1rem; padding: .6rem 1.2rem; }
+  pre { background: #eee; padding: 1rem; white-space: pre-wrap; }
+  .ok { color: #1a7f37; } .ko { color: #b42318; }
+</style>
+</head>
+<body>
+<h1>Test API MyHordes</h1>
+<p>Page de test (non officielle). Elle appelle l'état du serveur MyHordes depuis ton navigateur.</p>
+<button id="go">Lancer le test</button>
+<p id="verdict"></p>
+<pre id="out"></pre>
+
+<script>
+document.getElementById("go").addEventListener("click", async function () {
+  var verdict = document.getElementById("verdict");
+  var out = document.getElementById("out");
+  verdict.textContent = "Test en cours...";
+  verdict.className = "";
+  out.textContent = "";
+  try {
+    var r = await fetch("https://myhord.es/api/x/json/status", {
+      headers: { "accept": "application/json" }
+    });
+    var data = await r.json();
+    verdict.textContent = "Réussi : le navigateur a le droit d'appeler l'API.";
+    verdict.className = "ok";
+    out.textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    verdict.textContent = "Échec : appel bloqué ou impossible (probablement le CORS).";
+    verdict.className = "ko";
+    out.textContent = String(e);
+  }
+});
+</script>
+</body>
+</html>
